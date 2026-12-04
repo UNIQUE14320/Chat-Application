@@ -4,7 +4,12 @@ import { io } from 'socket.io-client'
 import toast from 'react-hot-toast'
 import { AuthContext } from './authContext.js'
 
-const backendUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
+const backendUrl = import.meta.env.VITE_API_URL
+
+if (!backendUrl) {
+  throw new Error('VITE_API_URL must be configured')
+}
+
 axios.defaults.baseURL = backendUrl
 
 export const AuthProvider = ({ children }) => {
