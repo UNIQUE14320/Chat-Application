@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+:root {
+  --bg-start: #8a9a94;
+  --bg-end: #0b1412;
+  --accent: #5b9b70;
+  --accent-hover: #427c58;
+  --text: #f3f6f5;
+  --muted: #d0d7d5;
+  --card-bg: rgba(20, 40, 40, 0.35);
+  --card-border: rgba(255, 255, 255, 0.25);
+  --input-border: rgba(255, 255, 255, 0.4);
+  --btn-bg: #f3f6f5;
+  --btn-text: #0b1412;
+}
+
+* {
+  font-family: Montserrat, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f0efed;
+}
+
+.app-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(8, 20, 17, 0.06) 0%, rgba(7, 18, 16, 0.4) 46%, rgba(5, 15, 13, 0.92) 100%),
+    radial-gradient(ellipse at 20% 28%, rgba(191, 204, 194, 0.55), transparent 35%),
+    radial-gradient(ellipse at 76% 48%, rgba(77, 111, 103, 0.6), transparent 42%),
+    linear-gradient(180deg, var(--bg-start), #344842 48%, var(--bg-end));
+  pointer-events: none;
+}
+
+.app-background--pluto {
+  background: url('/images/pluto-surface.jpg') center center / cover no-repeat;
+}
+
+.app-background--pluto::before,
+.app-background--pluto::after {
+  display: none;
+}
+
+.app-background::before,
+.app-background::after {
+  position: absolute;
+  content: "";
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.app-background::before {
+  top: 12%;
+  left: -8%;
+  width: 118%;
+  height: 66%;
+  border-radius: 0;
+  background: linear-gradient(160deg, rgba(138, 154, 148, 0.58), rgba(67, 91, 82, 0.76) 48%, rgba(19, 34, 29, 0.88));
+  clip-path: polygon(0 40%, 9% 25%, 16% 39%, 24% 12%, 32% 28%, 42% 3%, 54% 26%, 63% 10%, 74% 35%, 84% 18%, 100% 42%, 100% 100%, 0 100%);
+  filter: blur(24px);
+  opacity: 0.72;
+}
+
+.app-background::after {
+  right: -8%;
+  bottom: -10%;
+  width: 120%;
+  height: 54%;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 20% 100%, rgba(8, 23, 16, 0.96), transparent 54%),
+    radial-gradient(ellipse at 76% 100%, rgba(7, 19, 16, 0.98), transparent 58%),
+    linear-gradient(180deg, rgba(31, 51, 49, 0.35), rgba(4, 12, 10, 0.96));
+  clip-path: polygon(0 35%, 12% 18%, 22% 43%, 35% 20%, 47% 47%, 57% 13%, 70% 38%, 82% 17%, 100% 40%, 100% 100%, 0 100%);
+  filter: blur(30px);
+  opacity: 0.95;
+}
+
+.auth-page {
+  position: relative;
+  --accent: #956653;
+  --accent-hover: #754d3f;
+  --text: #30302d;
+  --muted: #4b4d49;
+  --card-bg: rgba(255, 255, 255, 0.38);
+  --card-border: rgba(255, 255, 255, 0.76);
+  --input-border: rgba(55, 60, 57, 0.28);
+  --btn-bg: #343735;
+  --btn-text: #f5f5f3;
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2.5rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.auth-welcome {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  animation: welcome-entrance 700ms ease-out both;
+}
+
+.launching-messages {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-message {
+  position: absolute;
+  bottom: -5rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 9999px;
+  background: rgba(235, 242, 242, 0.3);
+  color: #26363b;
+  box-shadow: 0 8px 26px rgba(16, 29, 33, 0.16), inset 0 1px rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  white-space: nowrap;
+  opacity: 0;
+  animation: message-launch 4.8s ease-in infinite;
+}
+
+.floating-message--one {
+  left: 12%;
+  animation-delay: 0s;
+}
+
+.floating-message--two {
+  left: 32%;
+  animation-delay: 0.6s;
+}
+
+.floating-message--three {
+  left: 59%;
+  animation-delay: 1.2s;
+}
+
+.floating-message--four {
+  left: 81%;
+  animation-delay: 1.8s;
+}
+
+.floating-message--five {
+  left: 8%;
+  animation-delay: 2.4s;
+}
+
+.floating-message--six {
+  left: 39%;
+  animation-delay: 3s;
+}
+
+.floating-message--seven {
+  left: 66%;
+  animation-delay: 3.6s;
+}
+
+.floating-message--eight {
+  left: 84%;
+  animation-delay: 4.2s;
+}
+
+@keyframes message-launch {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.82) rotate(-5deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-115vh) scale(1.05) rotate(5deg);
+  }
+}
+
+.welcome-title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.welcome-pluto {
+  display: inline-block;
+  color: #30302d;
+  background: linear-gradient(
+    180deg,
+    #77716c 0%,
+    #403c38 48%,
+    #262522 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.7px rgba(25, 24, 22, 0.72);
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.22);
+  transform-origin: center;
+  animation:
+    pluto-emerge 1.4s cubic-bezier(0.16, 1, 0.3, 1) both,
+    pluto-glow 2.8s 1.4s ease-in-out infinite;
+}
+
+.welcome-subtitle {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@keyframes welcome-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pluto-glow {
+  0%, 100% {
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.18);
+  }
+  50% {
+    text-shadow: 0 1px 7px rgba(255, 255, 255, 0.34);
+  }
+}
+
+@keyframes pluto-emerge {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(18px) scale(0.48);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-welcome,
+  .welcome-pluto {
+    animation: none;
+  }
+
+  .launching-messages {
+    display: none;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.brand-name {
+  color: var(--text);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: min(560px, calc(100vw - 3rem));
+  max-width: 560px;
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 20px;
+  background: var(--card-bg);
+  color: var(--text);
+  box-shadow: 0 24px 60px rgba(35, 38, 36, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.auth-heading {
+  justify-content: flex-start;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.auth-field {
+  border: 1px solid rgba(66, 59, 54, 0.26) !important;
+  border-radius: 30px !important;
+  background: rgba(255, 255, 255, 0.38) !important;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.auth-field::placeholder {
+  color: #777b78;
+}
+
+.auth-field:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(149, 102, 83, 0.13);
+}
+
+.auth-field:not(input) {
+  border-radius: 16px !important;
+}
+
+.auth-checkbox {
+  accent-color: var(--accent);
+}
+
+.auth-submit {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.auth-submit:hover {
+  background: var(--accent);
+  opacity: 1;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 24px;
+  }
+}
+
+::-webkit-scrollbar{
+  display: none;
+}
+
+.chat-messages{
+  scrollbar-width: thin;
+  scrollbar-color: #5b9b70 transparent;
+}
+
+.chat-messages::-webkit-scrollbar{
+  display: block;
+  width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb{
+  background-color: #5b9b70;
+  border-radius: 9999px;
+}

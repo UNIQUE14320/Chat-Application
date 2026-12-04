@@ -1,0 +1,58 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start Chat App Backend",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"server",
+				"run",
+				"server"
+			],
+			"isBackground": true
+		},
+		{
+			"label": "Install Chat App Client Dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install",
+				"react-hot-toast",
+				"axios",
+				"socket.io-client"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Install Client Dependencies",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"client",
+				"install",
+				"react-hot-toast",
+				"axios",
+				"socket.io-client"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "Start Chat App Client",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"client",
+				"run",
+				"dev",
+				"--",
+				"--host",
+				"127.0.0.1"
+			],
+			"isBackground": true
+		}
+	]
+}
